@@ -1,0 +1,9 @@
+# Private notes for Claude Code (contains TODOs and grades) - keep local only
+CLAUDE.md
+.claude/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

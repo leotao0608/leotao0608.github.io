@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xichen Tao</title>
+  <meta name="description" content="Xichen Tao, first-year Computer Science student at the University of Toronto. Projects in game AI and web development.">
+
+  <!-- Open Graph: the preview card shown when the link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xichen Tao">
+  <meta property="og:description" content="First-year Computer Science student at the University of Toronto. Projects in game AI and web development.">
+
+  <!-- Font: Atkinson Hyperlegible Next, regular and bold -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Mark that JavaScript is on, so CSS can collapse the project panels.
+       Runs before the page draws, so the panels never flash open. -->
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/board.js" defer></script>
+</head>
+<body id="top">
+  <!-- Top-right navigation.
+       At the top of the page everything is shown. After scrolling, it
+       collapses to the menu button; it opens again when the mouse comes
+       near, when it gets keyboard focus, or when the button is tapped.
+       js/nav.js handles this. -->
+  <nav class="site-nav" aria-label="Main">
+    <div class="nav-items" id="nav-items">
+      <a class="nav-link" href="#top">Home</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#experience">Experience</a>
+
+      <a class="icon-link" href="https://github.com/leotao0608" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+        <!-- GitHub logo -->
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a class="icon-link" href="https://discord.com/users/1241170188842307718" target="_blank" rel="noopener noreferrer" aria-label="Discord (opens in a new tab)">
+        <!-- Discord logo -->
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
+      </a>
+    </div>
+
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-controls="nav-items" aria-expanded="true">
+      <!-- Menu icon: three lines -->
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+
+  <main>
+    <!-- ======================================================
+         Hero: who I am
+         ====================================================== -->
+    <header class="hero">
+      <h1>Xichen Tao</h1>
+      <p class="tagline">First-year Computer Science student at the University of Toronto.</p>
+      <p>I like building things, especially game AI and web projects. My biggest project so far is a Gomoku AI that uses search algorithms and a neural network.</p>
+    </header>
+
+    <!-- ======================================================
+         About
+         ====================================================== -->
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>I'm a first-year Computer Science student at the University of Toronto. I like building things, especially game AI and web projects, and I'm working toward a career in AI-related software. In high school I led my school's Coding Club and coached members for the Canadian Computing Competition.</p>
+      <p>I'm interested in machine learning (CNNs, image recognition, and game agents like AlphaGo and KataGo), backend development and software engineering.</p>
+      <p>I'm looking for software, backend or AI-related internships, including summer 2027.</p>
+
+      <h3>Education</h3>
+      <div class="entry">
+        <p class="entry-title"><strong>University of Toronto</strong>, Honours Bachelor of Science, Computer Science</p>
+        <p class="entry-meta">Sep 2026 to 2030 (expected)</p>
+        <p>Planning to enter the Computer Science Specialist program in second year.</p>
+        <p>Courses: CSC110, MAT148, MAT223 (fall 2026); CSC111, CSC240, MAT149, STA130 (winter 2027).</p>
+      </div>
+
+      <h3>What I'm learning now</h3>
+      <ul>
+        <li>First-year CS and math at UofT: proofs, linear algebra, calculus and Python.</li>
+        <li>Backend development: REST APIs, PostgreSQL, testing and deployment.</li>
+        <li>Machine learning: working through UofT CSC311 and CSC413 lecture material on my own.</li>
+      </ul>
+    </section>
+
+    <!-- ======================================================
+         Projects
+         Each project is a button (the summary row) and a panel
+         (the details) that opens and closes. js/projects.js handles it.
+         Without JavaScript, every panel simply stays open.
+         To add a project, copy the template at the bottom.
+         ====================================================== -->
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <p class="hint">Click a project to see the details.</p>
+
+      <div class="project-list">
+        <article id="gomoku" class="project project--gold">
+          <h3>
+            <button type="button" class="project-toggle" aria-expanded="false" aria-controls="gomoku-panel">
+              <span class="project-name">Gomoku AI</span>
+              <span class="project-summary">C++ engine with Minimax, MCTS and a CNN</span>
+              <span class="project-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project-panel" id="gomoku-panel">
+            <div class="project-clip">
+              <div class="project-body project-body--with-demo">
+                <div>
+                  <ul class="tech-list" aria-label="Tech used"><li>C++</li><li>Python</li><li>TensorFlow</li></ul>
+                  <p>A Gomoku (five-in-a-row) engine for a 15&times;15 board, written in C++, with two search algorithms and a neural network trained on games the engine generated.</p>
+                  <ul>
+                    <li><strong>Minimax with alpha-beta pruning.</strong> Searches to depth 6 with about 80 ms average response time, and consistently beats amateur players.</li>
+                    <li><strong>Monte Carlo Tree Search.</strong> Uses an exploration constant of about 1.414.</li>
+                    <li><strong>Training data.</strong> I used the search engines to generate a dataset of about 1.19 million board positions.</li>
+                    <li><strong>CNN policy model.</strong> Trained in TensorFlow to predict moves: Conv2D(64), Conv2D(64), Flatten, Dense(256), Dense(225, softmax).</li>
+                  </ul>
+                  <p><strong>Where it stands:</strong> I understand the full pipeline from data to training to using the model, but I'm still learning the deeper theory, and the CNN is not yet as strong as I want.</p>
+                  <p><strong>Next:</strong> turning it into a full-stack web app with a playable board, saved games, replays, user accounts and online play.</p>
+                  <p><a class="button-link" href="https://github.com/leotao0608/Gomoku-machine-learning-AI/" target="_blank" rel="noopener noreferrer">View on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </div>
+
+                <figure class="demo">
+                  <div id="board" class="board" role="grid" aria-label="Gomoku demo board, 15 by 15"></div>
+                  <figcaption>
+                    <p id="board-status" class="board-status" aria-live="polite">Your move. You play black.</p>
+                    <p class="board-note">Try it: get five in a row before the computer does. This is a small JavaScript demo opponent, not my C++ engine.</p>
+                    <button type="button" id="new-game" class="button">New game</button>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="ccc-practice-zone" class="project project--green">
+          <h3>
+            <button type="button" class="project-toggle" aria-expanded="false" aria-controls="ccc-panel">
+              <span class="project-name">CCC Practice Zone</span>
+              <span class="project-summary">Study website for my high school Coding Club</span>
+              <span class="project-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project-panel" id="ccc-panel">
+            <div class="project-clip">
+              <div class="project-body">
+                <ul class="tech-list" aria-label="Tech used"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Markdown</li><li>marked</li><li>highlight.js</li></ul>
+                <p>A study website for my high school Coding Club to prepare for the Canadian Computing Competition (CCC). I moved the club's practice material from Google Classroom posts to a public website.</p>
+                <ul>
+                  <li>CCC Junior and Senior problems with year selection and a page for each problem.</li>
+                  <li>Tutorials, approaches and strategies, answer keys, and links to DMOJ and CEMC.</li>
+                  <li>Tutorials are written in Markdown and rendered with marked; code is highlighted with highlight.js.</li>
+                </ul>
+                <!-- TODO: add GitHub Pages URL and repo URL -->
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="minesweeper" class="project project--red">
+          <h3>
+            <button type="button" class="project-toggle" aria-expanded="false" aria-controls="minesweeper-panel">
+              <span class="project-name">Minesweeper</span>
+              <span class="project-summary">Browser game with three difficulty levels</span>
+              <span class="project-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project-panel" id="minesweeper-panel">
+            <div class="project-clip">
+              <div class="project-body">
+                <ul class="tech-list" aria-label="Tech used"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                <p>A browser-based Minesweeper game with three difficulty levels.</p>
+                <ul>
+                  <li>Uses depth-first search (DFS) to reveal connected empty cells.</li>
+                  <li>Responsive static site with an interactive UI.</li>
+                </ul>
+                <p><a class="button-link" href="https://github.com/leotao0608/MineSweeper/" target="_blank" rel="noopener noreferrer">View on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Template for a new project: copy, uncomment, and change
+             "NAME" in the id, aria-controls and panel id so they match.
+             Color: project--gold, --green, --red or --blue.
+        <article id="NAME" class="project project--blue">
+          <h3>
+            <button type="button" class="project-toggle" aria-expanded="false" aria-controls="NAME-panel">
+              <span class="project-name">Project name</span>
+              <span class="project-summary">One short line about it</span>
+              <span class="project-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="project-panel" id="NAME-panel">
+            <div class="project-clip">
+              <div class="project-body">
+                <ul class="tech-list" aria-label="Tech used"><li>Tech</li><li>used</li><li>here</li></ul>
+                <p>What it is and what you did.</p>
+                <p><a class="button-link" href="https://github.com/leotao0608/REPO/" target="_blank" rel="noopener noreferrer">View on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              </div>
+            </div>
+          </div>
+        </article>
+        -->
+      </div>
+    </section>
+
+    <!-- ======================================================
+         Experience and leadership
+         ====================================================== -->
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience and leadership</h2>
+
+      <div class="entry">
+        <p class="entry-title"><strong>RSG Group Assistant Leader</strong>, CSC110, University of Toronto</p>
+        <p class="entry-meta">Fall 2026</p>
+        <ul>
+          <li>Support a study group of first-year students in CSC110.</li>
+          <li>Helped two students raise their term test scores from the 60s to the 80s.</li>
+          <li>Supported students who went on to score 97 and 98.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <p class="entry-title"><strong>Coding Club Leader</strong>, Campbell Collegiate</p>
+        <p class="entry-meta">Grade 11 to CCC 2026</p>
+        <ul>
+          <li>Ran weekly meetings with more than 20 active members.</li>
+          <li>Taught C++ and coached members for the Canadian Computing Competition.</li>
+          <li>Built the club's teaching website, CCC Practice Zone.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         Awards
+         ====================================================== -->
+    <section id="awards" aria-labelledby="awards-title">
+      <h2 id="awards-title">Awards</h2>
+      <ul class="plain-list awards">
+        <li><strong>Canadian Computing Competition, Senior 2026</strong>: Honour Roll (top 2.5%)</li>
+        <li><strong>Canadian Computing Competition, Senior 2025</strong>: Distinction</li>
+        <li><strong>Euclid Mathematics Contest 2026</strong>: Distinction</li>
+      </ul>
+    </section>
+
+    <!-- ======================================================
+         Skills, grouped by honest level
+         ====================================================== -->
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <dl class="skills">
+        <dt class="level level--strong">Strong</dt>
+        <dd>C++, Python, Git and GitHub, VS Code</dd>
+        <dt class="level level--comfortable">Comfortable</dt>
+        <dd>JavaScript, HTML, CSS</dd>
+        <dt class="level level--learning">Learning now</dt>
+        <dd>TypeScript, SQL (PostgreSQL, SQLite), backend development, machine learning</dd>
+        <dt class="level level--light">Light exposure</dt>
+        <dd>Vue and Nuxt, NestJS, React and Next.js, Firebase, Node.js, Java</dd>
+        <dt class="level">Concepts</dt>
+        <dd>Data structures, algorithms (search, DFS, Minimax, MCTS), object-oriented programming, neural networks and CNNs</dd>
+      </dl>
+    </section>
+
+    <!-- ======================================================
+         Contact
+         ====================================================== -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>I'm looking for internships. Feel free to reach out.</p>
+      <ul class="links">
+        <li><a href="https://github.com/leotao0608" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <!-- TODO: add email, LinkedIn and resume (PDF) links -->
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Xichen Tao</p>
+  </footer>
+</body>
+</html>

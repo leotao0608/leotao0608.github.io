@@ -1,0 +1,898 @@
+/* ==========================================================
+   Design tokens
+   Every color and size used on the page comes from here.
+   Change a value once and the whole site updates.
+   ========================================================== */
+:root {
+  /* Colors */
+  --paper: #ffffff;   /* page background */
+  --ink: #1f2328;     /* main text */
+  --pencil: #5f6670;  /* secondary text, dates */
+  --board: #dcb35c;   /* Gomoku board wood (board only) */
+  --grid: #6b4e1f;    /* board lines */
+  --link: #1f4fa8;    /* links and focus outline */
+  --line: #d4d7dc;    /* dividers, tag borders */
+  --wash: #f3f4f6;    /* soft hover background */
+
+  /* Accent colors: each has a strong version (text, fills)
+     and a soft version (backgrounds). */
+  --gold: #865c0a;
+  --gold-soft: #fbf3e2;
+  --green: #286c4f;
+  --green-soft: #e7f4ee;
+  --red: #b03826;
+  --red-soft: #fbeae7;
+  --blue: #1f4fa8;
+  --blue-soft: #e8eefa;
+
+  /* Type scale (ratio about 1.25) */
+  --font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.75rem;
+
+  /* Spacing and layout */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --measure: 70ch;    /* max line length for reading */
+  --page: 64rem;      /* max page width */
+}
+
+/* Dark mode follows the system setting. The board keeps its wood color. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16181c;
+    --ink: #e6e8eb;
+    --pencil: #9aa1ab;
+    --link: #8cb4ff;
+    --line: #3a3f47;
+    --wash: #1f2228;
+
+    --gold: #e0b04f;
+    --gold-soft: #2b2416;
+    --green: #5cc08f;
+    --green-soft: #17271f;
+    --red: #f07a66;
+    --red-soft: #2c1a17;
+    --blue: #8cb4ff;
+    --blue-soft: #18213a;
+  }
+}
+
+/* ==========================================================
+   Base styles
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Clicking a nav link glides down to the section instead of jumping.
+   scroll-padding-top stops the sticky nav from covering the heading. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+main {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 var(--space-2);
+}
+
+h1 {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 var(--space-2);
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+/* Text for screen readers only (hidden on screen) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Clear keyboard focus for links and buttons */
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   Hero
+   ========================================================== */
+/* The only page-load animation: the hero lines rise in one by one */
+.hero > * {
+  animation: rise 600ms ease-out both;
+}
+
+.hero > :nth-child(2) { animation-delay: 80ms; }
+.hero > :nth-child(3) { animation-delay: 160ms; }
+.hero > :nth-child(4) { animation-delay: 240ms; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.tagline {
+  font-size: var(--text-lg);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  font-weight: 700;
+}
+
+/* ==========================================================
+   Top navigation
+   ========================================================== */
+/* Navigation in the top-right corner, with no outer box.
+   margin-left: auto pushes it right. The right margin lines the icons up
+   with the right edge of the page content below; the "- 0.5rem" cancels
+   out the nav's own padding. */
+.site-nav {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--space-3) + 1rem);
+  margin: var(--space-3) calc(max(var(--space-3), (100% - var(--page)) / 2 + var(--space-3)) - 0.5rem) 0 auto;
+  /* Extra room on the left so "Home" does not touch the pill's round end */
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+
+  /* Stay at the top of the screen while scrolling */
+  position: sticky;
+  top: 0.75rem;
+  z-index: 10;
+
+  /* At the top of the page: no box at all */
+  background: transparent;
+  /* One shared speed and curve for the open/close animation.
+     The curve starts fast and settles gently at the end. */
+  --nav-speed: 600ms;
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 300ms ease, border-color 300ms ease,
+    box-shadow 300ms ease, padding var(--nav-speed) var(--nav-ease);
+}
+
+/* Used by js/nav.js for a split second to measure the open size */
+.site-nav.measuring,
+.site-nav.measuring * {
+  transition: none !important;
+}
+
+/* After scrolling (js/nav.js adds "scrolled"): a floating pill with a
+   see-through blurred background, a thin border and a soft shadow */
+.site-nav.scrolled {
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: var(--line);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.08);
+}
+
+/* The links and icons. Collapsing squeezes max-width to 0.
+   overflow: clip (with a small margin) hides the links while squeezed,
+   but still lets focus outlines and the icon lift show. */
+.nav-items {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  /* --items-width is the real open width, measured by js/nav.js */
+  max-width: var(--items-width, 40rem);
+  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 6px;
+  /* Opening: the box widens, then the links fade in */
+  transition: max-width var(--nav-speed) var(--nav-ease),
+    opacity 400ms ease 200ms;
+}
+
+/* The menu button: only shown while the nav is collapsed */
+.nav-toggle {
+  display: grid;
+  place-items: center;
+  width: 0;
+  height: 2.25rem;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  opacity: 0;
+  cursor: pointer;
+  /* Opening: the menu button fades out right away */
+  transition: width var(--nav-speed) var(--nav-ease), opacity 150ms ease;
+}
+
+.nav-toggle svg {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+/* Collapsed (scrolled down, mouse not near): only the menu button shows,
+   inside a small round pill in the top-right corner */
+.site-nav.collapsed {
+  padding-left: 0.5rem;
+}
+
+.site-nav.collapsed .nav-items {
+  max-width: 0;
+  opacity: 0;
+  /* Closing: the links fade out first, then the box narrows */
+  transition: max-width var(--nav-speed) var(--nav-ease) 100ms,
+    opacity 200ms ease;
+}
+
+.site-nav.collapsed .nav-toggle {
+  width: 2.25rem;
+  opacity: 1;
+  /* Closing: the menu button fades in near the end */
+  transition: width var(--nav-speed) var(--nav-ease) 100ms,
+    opacity 300ms ease 300ms;
+}
+
+/* Text links: the underline grows from the left on hover */
+.nav-link {
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 2px;
+  transition: background-size 250ms ease, color 250ms ease;
+}
+
+.nav-link:hover {
+  color: var(--link);
+  background-size: 100% 2px;
+}
+
+/* Icon links: a small square box; fills in and lifts on hover */
+.icon-link {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+/* Keep the two icons close together (the nav gap is wider) */
+.icon-link + .icon-link {
+  margin-left: calc(0.5rem - var(--space-3));
+}
+
+@media (max-width: 40rem) {
+  .icon-link + .icon-link {
+    margin-left: 0;
+  }
+}
+
+.icon-link svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.icon-link:hover {
+  color: var(--paper);
+  background: var(--ink);
+  transform: translateY(-2px);
+}
+
+/* Phones: the box spans the width so everything fits on one line */
+@media (max-width: 40rem) {
+  .site-nav {
+    /* 1rem wider on each side than the content, and 1rem of padding,
+       so "Home" and the last icon still line up with the content */
+    width: calc(100% - 2 * var(--space-3) + 2rem);
+    max-width: none;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 0.5rem 1rem;
+  }
+
+  .nav-items {
+    flex: 1;
+    justify-content: space-between;
+    gap: var(--space-1);
+  }
+
+  /* Collapsed on a phone: just the round button in the top-right corner,
+     lined up with the right edge of the content */
+  .site-nav.collapsed {
+    width: max-content;
+    margin-right: calc(var(--space-3) - 0.5rem);
+    padding: 0.5rem;
+  }
+
+  .site-nav.collapsed .nav-items {
+    flex: none;
+  }
+}
+
+/* ==========================================================
+   Sections
+   ========================================================== */
+section {
+  margin-top: var(--space-5);
+}
+
+h2 {
+  font-size: var(--text-xl);
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: var(--space-3);
+}
+
+h3 {
+  font-size: var(--text-lg);
+  margin-top: var(--space-4);
+}
+
+ul {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-2);
+  padding-left: 1.25rem;
+}
+
+li + li {
+  margin-top: 0.35rem;
+}
+
+/* Education and experience entries */
+.entry {
+  margin-bottom: var(--space-3);
+}
+
+.entry-title {
+  margin-bottom: 0;
+}
+
+.entry-meta,
+.tech {
+  color: var(--pencil);
+  font-size: var(--text-sm);
+}
+
+.entry-meta {
+  margin-bottom: var(--space-1);
+}
+
+.tech {
+  margin-bottom: var(--space-1);
+}
+
+/* ==========================================================
+   Projects: expandable list
+   Structure: .project > h3 > button.project-toggle
+                       > .project-panel > .project-clip > .project-body
+   ========================================================== */
+.hint {
+  color: var(--pencil);
+}
+
+.project-list {
+  border-top: 1px solid var(--line);
+}
+
+.project {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  /* Default colors; the project--* classes below change them */
+  --c: var(--ink);
+  --c-soft: var(--wash);
+}
+
+.project--gold { --c: var(--gold); --c-soft: var(--gold-soft); }
+.project--green { --c: var(--green); --c-soft: var(--green-soft); }
+.project--red { --c: var(--red); --c-soft: var(--red-soft); }
+.project--blue { --c: var(--blue); --c-soft: var(--blue-soft); }
+
+/* A colored bar on the left that grows down when the project opens */
+.project::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 3px;
+  background: var(--c);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 400ms ease;
+}
+
+.project.open::before {
+  transform: scaleY(1);
+}
+
+.project h3 {
+  margin: 0;
+  font-size: inherit;
+}
+
+/* The clickable summary row: name + summary | plus sign */
+.project-toggle {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.15rem var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-1);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* A soft wash that sweeps in from the left on hover */
+.project-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-soft);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease;
+}
+
+.project-toggle:hover::before,
+.project-toggle:focus-visible::before,
+.project.open .project-toggle::before {
+  transform: scaleX(1);
+}
+
+.project-name {
+  grid-column: 1;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  transition: transform 250ms ease, color 250ms ease;
+}
+
+.project-summary {
+  grid-column: 1;
+  font-weight: 400;
+  color: var(--pencil);
+  transition: transform 250ms ease;
+}
+
+.project-toggle:hover .project-name,
+.project-toggle:hover .project-summary {
+  transform: translateX(4px);
+}
+
+.project-toggle:hover .project-name,
+.project.open .project-name {
+  color: var(--c);
+}
+
+/* Plus sign drawn with two bars; turns into a minus when open */
+.project-icon {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 1rem;
+  height: 1rem;
+  transition: transform 300ms ease;
+}
+
+.project-icon::before,
+.project-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  background: currentColor;
+  transition: transform 300ms ease;
+}
+
+.project-icon::after {
+  transform: rotate(90deg);
+}
+
+.project.open .project-icon {
+  transform: rotate(180deg);
+}
+
+.project.open .project-icon::after {
+  transform: rotate(0deg);
+}
+
+/* The panel animates its height with a grid row going from 0fr to 1fr.
+   This only applies when JavaScript is on (the "js" class on <html>). */
+.project-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.js .project-panel {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 400ms ease;
+}
+
+.js .project.open .project-panel {
+  grid-template-rows: 1fr;
+}
+
+/* Hides the content while the row is shrinking */
+.project-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.project-body {
+  padding: var(--space-2) var(--space-1) var(--space-4);
+}
+
+.project-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Opening: each part of the details rises in, one after another.
+   Closing: everything fades out at once (no delays). */
+.js .project-body > * {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.js .project.open .project-body > * {
+  opacity: 1;
+  transform: none;
+  transition-duration: 400ms;
+}
+
+.js .project.open .project-body > :nth-child(1) { transition-delay: 120ms; }
+.js .project.open .project-body > :nth-child(2) { transition-delay: 180ms; }
+.js .project.open .project-body > :nth-child(3) { transition-delay: 240ms; }
+.js .project.open .project-body > :nth-child(4) { transition-delay: 300ms; }
+.js .project.open .project-body > :nth-child(n + 5) { transition-delay: 360ms; }
+
+/* Tech tags */
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+}
+
+.tech-list li {
+  margin: 0;
+  padding: 0.1rem 0.6rem;
+  font-size: var(--text-sm);
+  color: var(--pencil);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.project .tech-list li {
+  color: var(--c);
+  background: var(--c-soft);
+  border-color: transparent;
+}
+
+/* Outlined button-style link, fills in on hover */
+.button-link {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.button-link:hover {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.project .button-link {
+  color: var(--c);
+  border-color: var(--c);
+}
+
+.project .button-link:hover {
+  color: var(--paper);
+  background: var(--c);
+}
+
+/* Gomoku: text and the demo board side by side on wide screens */
+.project-body--with-demo {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .project-body--with-demo {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.plain-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.awards li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.awards li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* Skills: level on the left, items on the right */
+.skills {
+  display: grid;
+  gap: var(--space-1) var(--space-3);
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.skills dt {
+  font-weight: 700;
+}
+
+.level {
+  display: flex;
+  align-self: start; /* line up with the first line of a long row */
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Dot color = level. Concepts has no level, so its dot stays empty. */
+.level::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 2px solid var(--dot, transparent);
+  background: var(--dot, transparent);
+}
+
+.level--strong { --dot: var(--green); }
+.level--comfortable { --dot: var(--blue); }
+.level--learning { --dot: var(--gold); }
+.level--light { --dot: var(--pencil); }
+
+.skills dd {
+  margin: 0 0 var(--space-1);
+}
+
+@media (min-width: 40rem) {
+  .skills {
+    grid-template-columns: 10rem 1fr;
+  }
+
+  .skills dd {
+    margin-bottom: 0;
+  }
+}
+
+.site-footer {
+  max-width: var(--page);
+  margin: var(--space-5) auto 0;
+  padding: var(--space-3);
+  color: var(--pencil);
+  font-size: var(--text-sm);
+}
+
+/* ==========================================================
+   Demo Gomoku board
+   ========================================================== */
+.demo {
+  margin: 0;
+  /* One cell of the 15 x 15 board. Shrinks on small screens. */
+  --cell: min(1.6rem, calc((100vw - 5rem) / 15));
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(15, var(--cell));
+  grid-template-rows: repeat(15, var(--cell));
+  width: max-content;
+  padding: calc(var(--cell) / 2);
+  background: var(--board);
+  border-radius: 4px;
+}
+
+/* The grid lines: drawn once behind the cells, from the first
+   intersection to the last, so they do not stick out past the edge. */
+.board::before {
+  content: "";
+  position: absolute;
+  top: var(--cell);
+  left: var(--cell);
+  width: calc(var(--cell) * 14 + 1px);
+  height: calc(var(--cell) * 14 + 1px);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  pointer-events: none;
+}
+
+/* Each intersection is a button so it works with keyboard and screen readers */
+.cell {
+  position: relative;
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell:focus-visible {
+  outline-offset: -2px;
+  border-radius: 50%;
+}
+
+/* A stone */
+.cell.black::after,
+.cell.white::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  animation: place 120ms ease-out;
+}
+
+.cell.black::after {
+  background: #111;
+}
+
+.cell.white::after {
+  background: #fafafa;
+  box-shadow: inset 0 0 0 1px #8a8a8a;
+}
+
+/* Small red dot on the latest stone */
+.cell.last::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 40%;
+  border-radius: 50%;
+  background: #d43c2f;
+}
+
+/* Winning five */
+.cell.win::after {
+  box-shadow: 0 0 0 3px #d43c2f;
+}
+
+@keyframes place {
+  from { transform: scale(0.6); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell::after {
+    animation: none;
+  }
+}
+
+.demo figcaption {
+  max-width: calc(var(--cell) * 16);
+  margin-top: var(--space-2);
+}
+
+.board-status {
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+.board-note {
+  color: var(--pencil);
+  font-size: var(--text-sm);
+}
+
+.button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.4rem 1rem;
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--link);
+}
+
+/* ==========================================================
+   Reduced motion: if the visitor's system asks for less motion,
+   switch every animation and transition off.
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
