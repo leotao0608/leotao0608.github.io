@@ -5,14 +5,15 @@
    ========================================================== */
 :root {
   /* Colors */
-  --paper: #ffffff;   /* page background */
+  --paper: #faf8f3;   /* page background: warm off-white, like paper */
   --ink: #1f2328;     /* main text */
   --pencil: #5f6670;  /* secondary text, dates */
   --board: #dcb35c;   /* Gomoku board wood (board only) */
   --grid: #6b4e1f;    /* board lines */
   --link: #1f4fa8;    /* links and focus outline */
-  --line: #d4d7dc;    /* dividers, tag borders */
-  --wash: #f3f4f6;    /* soft hover background */
+  --line: #d9d5cc;    /* dividers, tag borders */
+  --wash: #f1eee7;    /* soft hover background */
+  --dot: #d6d1c5;     /* background dot grid */
 
   /* Accent colors: each has a strong version (text, fills)
      and a soft version (backgrounds). */
@@ -52,6 +53,7 @@
     --link: #8cb4ff;
     --line: #3a3f47;
     --wash: #1f2228;
+    --dot: #2c3038;
 
     --gold: #e0b04f;
     --gold-soft: #2b2416;
@@ -87,6 +89,36 @@ body {
   font-family: var(--font);
   font-size: var(--text-base);
   line-height: 1.6;
+  /* Lets the dot grid below sit behind the content */
+  position: relative;
+  isolation: isolate;
+}
+
+/* A faint dot grid behind the page, like the points on a Gomoku board.
+   - "position: fixed" pins it to the screen, so the dots stay still
+     while the content scrolls over them.
+   - The mask fades the dots out toward the bottom of the screen.
+   - js/background.js fades the whole grid away as you scroll down. */
+.dot-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.6px);
+  background-size: 24px 24px;
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 25%, transparent 90%);
+}
+
+/* Text that sits on top of the dots gets a soft glow in the page color.
+   The glow is invisible on the plain background, but it covers the
+   dots right next to the letters so they don't touch the text. */
+.hero,
+#about,
+.nav-link {
+  text-shadow: 0 0 4px var(--paper), 0 0 8px var(--paper),
+    0 0 12px var(--paper), 0 0 16px var(--paper);
 }
 
 main {
@@ -320,6 +352,7 @@ a {
   width: 2.25rem;
   height: 2.25rem;
   color: var(--ink);
+  background: var(--paper); /* solid, so the dots don't show inside */
   border: 1px solid var(--line);
   border-radius: 8px;
   transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;

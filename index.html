@@ -20,11 +20,15 @@
   <!-- Mark that JavaScript is on, so CSS can collapse the project panels.
        Runs before the page draws, so the panels never flash open. -->
   <script>document.documentElement.classList.add("js");</script>
+  <script src="js/background.js" defer></script>
   <script src="js/nav.js" defer></script>
   <script src="js/projects.js" defer></script>
   <script src="js/board.js" defer></script>
 </head>
 <body id="top">
+  <!-- Faint dot grid behind the page (decoration only). js/background.js fades it out on scroll. -->
+  <div class="dot-grid" aria-hidden="true"></div>
+
   <!-- Top-right navigation.
        At the top of the page everything is shown. After scrolling, it
        collapses to the menu button; it opens again when the mouse comes
