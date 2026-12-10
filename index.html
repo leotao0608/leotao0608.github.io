@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Xichen Tao</title>
+  <!-- Tab icon: "XT" with a quill (the PNG is for iPhones / older Safari) -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="description" content="Xichen Tao, first-year Computer Science student at the University of Toronto. Projects in game AI and web development.">
 
   <!-- Open Graph: the preview card shown when the link is shared -->
@@ -15,14 +18,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
+  <!-- Handwritten font for the signature line and the "Demo!" label -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
 
   <link rel="stylesheet" href="css/style.css">
   <!-- Mark that JavaScript is on, so CSS can collapse the project panels.
        Runs before the page draws, so the panels never flash open. -->
   <script>document.documentElement.classList.add("js");</script>
   <script src="js/background.js" defer></script>
+  <script src="js/signature.js" defer></script>
   <script src="js/nav.js" defer></script>
   <script src="js/projects.js" defer></script>
+  <script src="js/gomoku-ai.js" defer></script>
   <script src="js/board.js" defer></script>
 </head>
 <body id="top">
@@ -63,7 +70,29 @@
     <header class="hero">
       <h1>Xichen Tao</h1>
       <p class="tagline">First-year Computer Science student at the University of Toronto.</p>
-      <p>I'm super passionate about coding, especially the feeling when you can solve real world problems through lines of code. My biggest project so far is a Gomoku AI that uses search algorithms and a neural network.</p>
+      <!-- Personal signature (handwritten font), followed by a hand-drawn flourish.
+           js/signature.js writes it in with a quill after the rest of the page appears.
+           To change the words, change BOTH spans below. -->
+      <div class="signature-line">
+        <p class="signature">
+          <span class="visually-hidden">The best chapters are yet unwritten.</span>
+          <span class="signature-text" aria-hidden="true">The best chapters are yet unwritten.</span>
+        </p>
+        <svg class="flourish" viewBox="0 0 600 170" aria-hidden="true" focusable="false">
+          <path pathLength="1" d="M36 147C101.6 139.1 175.1 70.8 236.2 96C247.5 100.7 255 114.6 254.4 129.8C253.7 144.9 245.2 157.7 233.5 160.9C221.8 164 209.9 156.8 204.5 143.3C199.1 129.7 201.5 113.2 210.3 103C257.3 49.2 360.1 18.7 426.2 46C437.5 50.7 445 64.6 444.4 79.8C443.7 94.9 435.2 107.7 423.5 110.9C411.8 114 399.9 106.8 394.5 93.3C389.1 79.7 391.5 63.2 400.3 53C441.8 5.6 541.6 10.2 598 -18"/>
+        </svg>
+        <!-- The quill that "writes" the signature (only shown during the animation) -->
+        <svg class="quill" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path class="quill-vane" d="M13 35C15 21 27 9 46 2 42 18 30 30 13 35Z"/>
+          <path class="quill-barbs" d="M19 29 31 23M23 23 36 16M28 17 40 10"/>
+          <path class="quill-shaft" d="M10.5 37.5 42 6"/>
+          <!-- Metal pen nib: a pointed almond shape with a slit and a small hole -->
+          <path class="quill-grip" d="M7.5 37.5 9.2 36.1 11.9 38.8 10.5 40.5Z"/>
+          <path class="quill-nib" d="M2.9 45.1C3.3 43 4.6 39.7 7.6 37.6L10.4 40.4C8.3 43.4 5 44.7 2.9 45.1Z"/>
+          <path class="quill-slit" d="M3.6 44.4 6.6 41.4"/>
+          <circle class="quill-hole" cx="7.1" cy="40.9" r="0.65"/>
+        </svg>
+      </div>
     </header>
 
     <!-- ======================================================
@@ -71,8 +100,15 @@
          ====================================================== -->
     <section id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
-      <p>I'm currently a first-year Computer Science student at the University of Toronto. I like building things, especially game AI, and I'm working toward a career in AI-related software.</p>
-      <p>I'm really interested in machine learning (CNNs, image recognition, and game agents like AlphaGo and KataGo), and trying to combine them with backend development and software engineering.</p>
+      <!-- Intro text with my photo: photo on the right on wide screens,
+           above the text on phones -->
+      <div class="about-intro">
+        <img class="about-photo" src="assets/xichen-tao.jpg" width="400" height="500" alt="Photo of Xichen Tao">
+        <div class="about-text">
+          <p>I love coding, especially when I could use code to turn my ideas into something real. My biggest project so far is a Gomoku AI that combines search algorithms with a neural network.</p>
+          <p>I'm really interested in machine learning (CNNs, image recognition, and game agents like AlphaGo and KataGo), and trying to combine them with backend development and software engineering.</p>
+        </div>
+      </div>
 
       <h3>Education</h3>
       <!-- Each row: dates on the left, school and details on the right -->
@@ -94,8 +130,8 @@
       <h3>What I'm learning now</h3>
       <ul>
         <li>First-year CS and math at UofT: proofs, linear algebra, calculus and Python.</li>
+        <li>Machine learning: learning machine learning and neural networks in my spare time.</li>
         <li>Backend development: FastAPI (Python), PostgreSQL, testing and deployment.</li>
-        <li>Machine learning: learning the basics of machine learning and neural networks in my spare time.</li>
       </ul>
     </section>
 
@@ -136,11 +172,20 @@
                 </div>
 
                 <figure class="demo">
+                  <p class="demo-label">Demo!</p>
                   <div id="board" class="board" role="grid" aria-label="Gomoku demo board, 15 by 15"></div>
-                  <figcaption>
+                  <div class="demo-actions">
                     <p id="board-status" class="board-status" aria-live="polite">Your move. You play black.</p>
-                    <p class="board-note">Try it: get five in a row before the computer does. This is a small JavaScript demo opponent, not my C++ engine.</p>
-                    <button type="button" id="new-game" class="button">New game</button>
+                    <button type="button" id="new-game" class="new-game">
+                      <span class="new-game-label">New Game</span>
+                      <span class="new-game-icon" aria-hidden="true">
+                        <!-- Circular arrow going counterclockwise, opening at the top-left -->
+                        <svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5.53 9.32A7 7 0 1 0 9.32 5.53M12.03 6.14 8.86 5.72 10.81 3.18"/></svg>
+                      </span>
+                    </button>
+                  </div>
+                  <figcaption>
+                    <p class="board-note">Try it! Get five in a row before the AI does. The AI runs a JavaScript version of my engine's Minimax search, looking 5 moves ahead.</p>
                   </figcaption>
                 </figure>
               </div>
@@ -148,52 +193,106 @@
           </div>
         </article>
 
-        <article id="ccc-practice-zone" class="project project--green">
+        <article id="ftc-robot" class="project project--blue">
           <h3>
-            <button type="button" class="project-toggle" aria-expanded="false" aria-controls="ccc-panel">
-              <span class="project-name">CCC Practice Zone</span>
-              <span class="project-summary">Study website for my high school Coding Club</span>
+            <button type="button" class="project-toggle" aria-expanded="false" aria-controls="ftc-robot-panel">
+              <span class="project-name">FTC Shooting Robot</span>
+              <span class="project-summary">Competition robot that collects, sorts and shoots balls</span>
               <span class="project-icon" aria-hidden="true"></span>
             </button>
           </h3>
-          <div class="project-panel" id="ccc-panel">
+          <div class="project-panel" id="ftc-robot-panel">
             <div class="project-clip">
               <div class="project-body">
-                <ul class="tech-list" aria-label="Tech used"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Markdown</li><li>marked</li><li>highlight.js</li></ul>
-                <p>A study website for my high school Coding Club to prepare for the Canadian Computing Competition (CCC). I moved the club's practice material from Google Classroom posts to a public website.</p>
+                <ul class="tech-list" aria-label="Tech used"><li>Java</li><li>FTC SDK</li><li>Android Studio</li><li>AprilTag</li></ul>
+                <p>I was on my high school's robotics team, and we built this robot for the FIRST Tech Challenge (FTC) 2025&ndash;26 season, DECODE. It can pick up balls, sort them by color, aim by itself and shoot. One teammate and I programmed the robot in Java.</p>
+                <!-- Photo cropped to the field only (no faces) -->
+                <figure class="project-photo">
+                  <img src="assets/ftc-robot.jpg" width="1200" height="344" loading="lazy"
+                       alt="An FTC DECODE match: robots on a grey field between a blue goal and a red goal, each goal marked with an AprilTag, with purple and green balls on the floor.">
+                  <figcaption>A match at the Buffalo Jump Qualifier. Robots 33055 and 30404 are from our school's two teams.</figcaption>
+                </figure>
                 <ul>
-                  <li>CCC Junior and Senior problems with year selection and a page for each problem.</li>
-                  <li>Tutorials, approaches and strategies, answer keys, and links to DMOJ and CEMC.</li>
-                  <li>Tutorials are written in Markdown and rendered with marked; code is highlighted with highlight.js.</li>
+                  <li><strong>Autonomous mode.</strong> The robot collects balls from fixed positions and shoots them, then uses a Logitech webcam to find more balls on the field and pick them up.</li>
+                  <li><strong>Auto-aim.</strong> With one button press, the robot reads the AprilTags on the field with a camera, aims at the goal and adjusts the angle of its shooter.</li>
+                  <li><strong>Field-oriented driving.</strong> The code treats the field as a flat x-y plane and turns the driver's forward, back, left and right into x and y movement. Mecanum wheels let the robot move in any direction, including diagonally.</li>
+                  <li><strong>Sensors.</strong> Two cameras (one for AprilTags, one for finding balls) and a color sensor for sorting balls.</li>
                 </ul>
-                <!-- TODO: add GitHub Pages URL and repo URL -->
+                <p>After a series of matches at the Buffalo Jump Qualifier in Calgary, our team won the <strong>Control Award</strong> and placed 4th.</p>
               </div>
             </div>
           </div>
         </article>
 
-        <article id="minesweeper" class="project project--red">
-          <h3>
-            <button type="button" class="project-toggle" aria-expanded="false" aria-controls="minesweeper-panel">
-              <span class="project-name">Minesweeper</span>
-              <span class="project-summary">Browser game with three difficulty levels</span>
-              <span class="project-icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="project-panel" id="minesweeper-panel">
-            <div class="project-clip">
-              <div class="project-body">
-                <ul class="tech-list" aria-label="Tech used"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-                <p>A browser-based Minesweeper game with three difficulty levels.</p>
-                <ul>
-                  <li>Uses depth-first search (DFS) to reveal connected empty cells.</li>
-                  <li>Responsive static site with an interactive UI.</li>
-                </ul>
-                <p><a class="button-link" href="https://github.com/leotao0608/MineSweeper/" target="_blank" rel="noopener noreferrer">View on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-              </div>
+        <!-- Earlier projects: folded away until "Show earlier projects" is
+             clicked. The "Hide" button at the bottom folds them again. -->
+        <div class="earlier">
+          <button type="button" class="earlier-toggle earlier-show" aria-expanded="false" aria-controls="earlier-list">
+            <span>Show 2 earlier projects</span>
+            <span class="earlier-arrow" aria-hidden="true"></span>
+          </button>
+          <div class="earlier-list" id="earlier-list">
+            <div class="earlier-clip">
+              <article id="ccc-practice-zone" class="project project--green">
+                <h3>
+                  <button type="button" class="project-toggle" aria-expanded="false" aria-controls="ccc-panel">
+                    <span class="project-name">CCC Practice Zone</span>
+                    <span class="project-summary">Study website for my high school Coding Club</span>
+                    <span class="project-icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="project-panel" id="ccc-panel">
+                  <div class="project-clip">
+                    <div class="project-body">
+                      <ul class="tech-list" aria-label="Tech used"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Markdown</li><li>marked</li><li>highlight.js</li></ul>
+                      <p>A study website for my high school Coding Club to prepare for the Canadian Computing Competition (CCC). I moved the club's practice material from Google Classroom posts to a public website.</p>
+                      <ul>
+                        <li>CCC Junior and Senior problems with year selection and a page for each problem.</li>
+                        <li>Tutorials, approaches and strategies, answer keys, and links to DMOJ and CEMC.</li>
+                        <li>Tutorials are written in Markdown and rendered with marked; code is highlighted with highlight.js.</li>
+                      </ul>
+                      <p class="project-links">
+                        <a class="button-link" href="https://github.com/leotao0608/coding-club-CCC" target="_blank" rel="noopener noreferrer">View on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+                        <a class="button-link" href="https://leotao0608.github.io/coding-club-CCC/" target="_blank" rel="noopener noreferrer">Visit site<span class="visually-hidden"> (opens in a new tab)</span></a>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article id="minesweeper" class="project project--red">
+                <h3>
+                  <button type="button" class="project-toggle" aria-expanded="false" aria-controls="minesweeper-panel">
+                    <span class="project-name">Minesweeper</span>
+                    <span class="project-summary">Browser game with three difficulty levels</span>
+                    <span class="project-icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="project-panel" id="minesweeper-panel">
+                  <div class="project-clip">
+                    <div class="project-body">
+                      <ul class="tech-list" aria-label="Tech used"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                      <p>A browser-based Minesweeper game with three difficulty levels.</p>
+                      <ul>
+                        <li>Uses depth-first search (DFS) to reveal connected empty cells.</li>
+                        <li>Responsive static site with an interactive UI.</li>
+                      </ul>
+                      <p class="project-links">
+                        <a class="button-link" href="https://github.com/leotao0608/MineSweeper/" target="_blank" rel="noopener noreferrer">View on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+                        <a class="button-link" href="https://leotao0608.github.io/MineSweeper/" target="_blank" rel="noopener noreferrer">Try the game<span class="visually-hidden"> (opens in a new tab)</span></a>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <button type="button" class="earlier-toggle earlier-hide" aria-controls="earlier-list">
+                <span>Hide earlier projects</span>
+                <span class="earlier-arrow" aria-hidden="true"></span>
+              </button>
             </div>
           </div>
-        </article>
+        </div>
 
         <!-- Template for a new project: copy, uncomment, and change
              "NAME" in the id, aria-controls and panel id so they match.
@@ -242,8 +341,8 @@
         <ul>
           <li>Ran weekly meetings with more than 20 active members.</li>
           <li>Taught C++ and coached members for the Canadian Computing Competition.</li>
-          <li>Made the Honour Roll (top 2.5%) in the CCC Senior 2026 contest myself.</li>
-          <li>Built the club's teaching website, CCC Practice Zone.</li>
+          <li>Made the Honour Roll (top 2.5%) in CCC Senior 2026.</li>
+          <li>Built a teaching website, CCC Practice Zone.</li>
         </ul>
       </div>
     </section>
@@ -269,28 +368,41 @@
 
     <!-- ======================================================
          Contact
-         Resume: put your PDF in the assets folder as resume.pdf.
-         A row you don't want can be deleted (its <dt> and <dd> together).
+         Each icon is one <li>. To remove one, delete its whole <li>.
          ====================================================== -->
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
-      <dl class="contact-list">
-        <dt>Email</dt>
-        <dd><a href="mailto:leotao0608@gmail.com">leotao0608@gmail.com</a></dd>
-
-        <dt>LinkedIn</dt>
-        <dd><a href="https://www.linkedin.com/in/xichen-tao/" target="_blank" rel="noopener noreferrer">linkedin.com/in/xichen-tao<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
-
-        <dt>GitHub</dt>
-        <dd><a href="https://github.com/leotao0608" target="_blank" rel="noopener noreferrer">github.com/leotao0608<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
-
-        <dt>Discord</dt>
-        <dd><a href="https://discord.com/users/1241170188842307718" target="_blank" rel="noopener noreferrer">Discord profile<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
-
-        <dt>Resume</dt>
-        <!-- TODO: add assets/resume.pdf, then this link works -->
-        <dd><a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">Download PDF<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
-      </dl>
+      <!-- Contact links as icon buttons. The title shows a tooltip on hover;
+           aria-label is what screen readers read. -->
+      <ul class="contact-icons">
+        <li>
+          <!-- target="_blank": if the visitor's browser uses a web mail site
+               (like Outlook on the web) for email links, it opens in a new tab
+               instead of replacing this page -->
+          <a class="contact-icon is-email" href="mailto:leotao0608@gmail.com" target="_blank" rel="noopener noreferrer" title="leotao0608@gmail.com" aria-label="Email leotao0608@gmail.com">
+            <!-- Envelope -->
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="4" width="20.4" height="16" rx="2.5"/><path d="m2.5 6.5 9.5 7 9.5-7"/></g></svg>
+          </a>
+        </li>
+        <li>
+          <a class="contact-icon is-linkedin" href="https://www.linkedin.com/in/xichen-tao/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn (opens in a new tab)">
+            <!-- LinkedIn logo -->
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="contact-icon is-github" href="https://github.com/leotao0608" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub (opens in a new tab)">
+            <!-- GitHub logo -->
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="contact-icon is-discord" href="https://discord.com/users/1241170188842307718" target="_blank" rel="noopener noreferrer" title="Discord" aria-label="Discord (opens in a new tab)">
+            <!-- Discord logo -->
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
+          </a>
+        </li>
+      </ul>
     </section>
   </main>
 

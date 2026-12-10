@@ -1,13 +1,12 @@
-// Demo Gomoku board for the hero section.
-// The visitor plays black, the computer plays white.
-// The computer is a simple heuristic: it scores every empty spot by the
-// lines it would make for itself and the lines it would block, then
-// plays the best one. It is a small demo, not the C++ engine.
+// Demo Gomoku board in the Gomoku AI project.
+// The visitor plays black, the AI plays white.
+// The AI's moves come from js/gomoku-ai.js (a JavaScript port of
+// the Minimax search in my C++ engine). This file only runs the board.
 
 const SIZE = 15;
 const EMPTY = 0;
 const BLACK = 1; // visitor
-const WHITE = 2; // computer
+const WHITE = 2; // AI
 
 // The four line directions: horizontal, vertical, and the two diagonals.
 const DIRECTIONS = [
@@ -123,12 +122,12 @@ function playerMove(row, col) {
   placeStone(row, col, BLACK);
   if (checkEnd(row, col, BLACK, "You win! Nice game.")) return;
 
-  setStatus("Computer is thinking...");
+  setStatus("AI is thinking...");
   // A short pause so the visitor sees their own stone first.
   setTimeout(() => {
-    const [aiRow, aiCol] = chooseMove();
+    const [aiRow, aiCol] = GomokuAI.chooseMove(grid, WHITE);
     placeStone(aiRow, aiCol, WHITE);
-    if (checkEnd(aiRow, aiCol, WHITE, "The computer wins. Try again?")) return;
+    if (checkEnd(aiRow, aiCol, WHITE, "The AI wins. Try again?")) return;
     setStatus("Your move.");
   }, 250);
 }
@@ -173,68 +172,6 @@ function findFive(row, col, color) {
     if (line.length >= 5) return line;
   }
   return null;
-}
-
-// ---------- The computer's heuristic ----------
-
-// Score for a line of `count` stones with `openEnds` open ends (0, 1 or 2).
-function lineScore(count, openEnds) {
-  if (count >= 5) return 100000;
-  if (openEnds === 0) return 0;
-  if (count === 4) return openEnds === 2 ? 10000 : 1000;
-  if (count === 3) return openEnds === 2 ? 1000 : 100;
-  if (count === 2) return openEnds === 2 ? 100 : 10;
-  return openEnds === 2 ? 10 : 1;
-}
-
-// How good is it for `color` to place a stone at (row, col)?
-function scoreSpot(row, col, color) {
-  let total = 0;
-  for (const [dr, dc] of DIRECTIONS) {
-    let count = 1;
-    let openEnds = 0;
-    for (const sign of [1, -1]) {
-      let r = row + dr * sign;
-      let c = col + dc * sign;
-      while (inBounds(r, c) && grid[r][c] === color) {
-        count++;
-        r += dr * sign;
-        c += dc * sign;
-      }
-      if (inBounds(r, c) && grid[r][c] === EMPTY) openEnds++;
-    }
-    total += lineScore(count, openEnds);
-  }
-  return total;
-}
-
-// Only look at empty spots within 2 cells of an existing stone.
-function isNearStone(row, col) {
-  for (let dr = -2; dr <= 2; dr++) {
-    for (let dc = -2; dc <= 2; dc++) {
-      const r = row + dr;
-      const c = col + dc;
-      if (inBounds(r, c) && grid[r][c] !== EMPTY) return true;
-    }
-  }
-  return false;
-}
-
-function chooseMove() {
-  let best = [7, 7];
-  let bestScore = -1;
-  for (let row = 0; row < SIZE; row++) {
-    for (let col = 0; col < SIZE; col++) {
-      if (grid[row][col] !== EMPTY || !isNearStone(row, col)) continue;
-      // Attacking is slightly preferred over blocking.
-      const score = scoreSpot(row, col, WHITE) * 1.1 + scoreSpot(row, col, BLACK);
-      if (score > bestScore) {
-        bestScore = score;
-        best = [row, col];
-      }
-    }
-  }
-  return best;
 }
 
 // ---------- Start ----------

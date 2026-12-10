@@ -3,7 +3,7 @@
 // At the top of the page: all links and icons, no box.
 // After scrolling down: the nav becomes a pill ("scrolled") and collapses
 // to a single menu button ("collapsed"). It opens back up when:
-//   - the mouse comes near it,
+//   - the mouse comes near the round menu button,
 //   - a link inside it gets keyboard focus, or
 //   - the menu button is tapped or pressed (phones, keyboard).
 
@@ -11,11 +11,13 @@ const nav = document.querySelector(".site-nav");
 const items = document.getElementById("nav-items");
 const toggle = nav.querySelector(".nav-toggle");
 
-// The mouse "hot zone" is the area the fully open nav covers, plus a margin.
-// It is measured once from the open nav and does NOT change while the nav
-// animates, so the nav cannot flicker open and closed on its own.
-// Opening needs the mouse inside the zone + OPEN_MARGIN; once open, the
-// mouse can drift a bit further (CLOSE_MARGIN) before it starts to close.
+// Two mouse "hot zones", both measured once and NOT changed while the nav
+// animates, so the nav cannot flicker open and closed on its own:
+//   - to OPEN, the mouse must come within OPEN_MARGIN of the round
+//     collapsed button (moving towards where the long bar would be is
+//     not enough);
+//   - once open, it stays open while the mouse is within CLOSE_MARGIN of
+//     the area the fully open bar covers.
 const OPEN_MARGIN = 24;
 const CLOSE_MARGIN = 60;
 
@@ -54,40 +56,57 @@ window.addEventListener(
 
 // ---------- Mouse coming near ----------
 
-// Size of the fully open nav, measured by measureOpenSize().
+// Sizes measured by measureSizes(): the fully open bar, and the round
+// collapsed button.
 let openWidth = 0;
 let openHeight = 0;
+let ballWidth = 0;
+let ballHeight = 0;
 
-// Measure how big the nav is when fully open, even if it is collapsed
-// right now. The "measuring" class turns animations off for a moment.
-function measureOpenSize() {
+// Measure how big the nav is when fully open and when collapsed, whatever
+// state it is in right now. The "measuring" class turns animations off for
+// a moment, so nothing visibly moves.
+function measureSizes() {
   const wasCollapsed = nav.classList.contains("collapsed");
+  const wasScrolled = nav.classList.contains("scrolled");
   nav.classList.add("measuring");
+
+  // Fully open (as a pill, the way it looks after scrolling)
+  nav.classList.add("scrolled");
   nav.classList.remove("collapsed");
   nav.style.removeProperty("--items-width");
-  const box = nav.getBoundingClientRect();
+  let box = nav.getBoundingClientRect();
   openWidth = box.width;
   openHeight = box.height;
   // CSS animates the links area to exactly this width, so the animation
   // takes the full time instead of finishing early.
   nav.style.setProperty("--items-width", items.getBoundingClientRect().width + "px");
+
+  // Collapsed into the round button
+  nav.classList.add("collapsed");
+  box = nav.getBoundingClientRect();
+  ballWidth = box.width;
+  ballHeight = box.height;
+
+  // Put everything back
   nav.classList.toggle("collapsed", wasCollapsed);
+  nav.classList.toggle("scrolled", wasScrolled);
   void nav.offsetWidth; // apply the style now, still without animation
   nav.classList.remove("measuring");
 }
 
-// Is the point (x, y) within `margin` pixels of where the open nav sits?
-// The nav's right edge and top edge never move (it opens to the left),
-// so the zone is built from those two edges and the open size.
-function isInHotZone(x, y, margin) {
+// Is the point (x, y) within `margin` pixels of a box of this width and
+// height placed in the nav's corner? The nav's right edge and top edge
+// never move (it opens to the left), so the box is built from those edges.
+function isNear(x, y, width, height, margin) {
   const box = nav.getBoundingClientRect();
   const right = box.right;
   const top = box.top;
   return (
-    x >= right - openWidth - margin &&
+    x >= right - width - margin &&
     x <= right + margin &&
     y >= top - margin &&
-    y <= top + openHeight + margin
+    y <= top + height + margin
   );
 }
 
@@ -101,8 +120,12 @@ let closeTimer = null;
 
 function checkMouse() {
   checkScheduled = false;
-  const margin = mouseNear ? CLOSE_MARGIN : OPEN_MARGIN;
-  const inside = scrolled && isInHotZone(mouseX, mouseY, margin);
+  // Closed: only the round button opens it. Open: the whole bar keeps it open.
+  const inside =
+    scrolled &&
+    (mouseNear
+      ? isNear(mouseX, mouseY, openWidth, openHeight, CLOSE_MARGIN)
+      : isNear(mouseX, mouseY, ballWidth, ballHeight, OPEN_MARGIN));
 
   if (inside) {
     // Back inside: cancel any planned close, and open if needed.
@@ -132,8 +155,8 @@ document.addEventListener("pointermove", (event) => {
   }
 });
 
-// The open size changes with the window width (phone vs desktop layout).
-window.addEventListener("resize", measureOpenSize);
+// The sizes change with the window width (phone vs desktop layout).
+window.addEventListener("resize", measureSizes);
 
 // Mouse left the browser window entirely
 document.documentElement.addEventListener("mouseleave", () => {
@@ -153,12 +176,20 @@ nav.addEventListener("focusin", (event) => {
 });
 
 nav.addEventListener("focusout", (event) => {
-  // Only close when focus moves somewhere outside the nav.
-  if (!nav.contains(event.relatedTarget)) {
-    focusInside = false;
+  const next = event.relatedTarget; // where focus is going (or null)
+  if (nav.contains(next)) return; // still inside the nav: nothing to do
+
+  focusInside = false;
+  // Close a button-opened nav only when focus really moved to something
+  // else on the page (for example Tab past the last icon).
+  // When "next" is null, focus was simply dropped. That happens right
+  // after tapping the menu button: the button hides itself (inert) and
+  // loses focus. Closing then would shut the nav the moment it opens.
+  // Taps outside the nav are handled by the click listener below.
+  if (next !== null) {
     openedByButton = false;
-    render();
   }
+  render();
 });
 
 // ---------- Menu button (phones and keyboard) ----------
@@ -188,6 +219,6 @@ items.addEventListener("click", () => {
 
 // ---------- Start ----------
 
-measureOpenSize();
+measureSizes();
 scrolled = window.scrollY > 8;
 render();

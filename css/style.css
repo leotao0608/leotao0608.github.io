@@ -14,6 +14,8 @@
   --line: #d9d5cc;    /* dividers, tag borders */
   --wash: #f1eee7;    /* soft hover background */
   --dot: #d6d1c5;     /* background dot grid */
+  --sky: #2f8fcf;     /* signature line: sky blue */
+  --sky-soft: #86bfe6; /* flourish after the signature */
 
   /* Accent colors: each has a strong version (text, fills)
      and a soft version (backgrounds). */
@@ -28,6 +30,7 @@
 
   /* Type scale (ratio about 1.25) */
   --font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-hand: "Caveat", "Segoe Print", cursive; /* signature line and "Demo!" label */
   --text-sm: 0.875rem;
   --text-base: 1.0625rem;
   --text-lg: 1.25rem;
@@ -54,6 +57,8 @@
     --line: #3a3f47;
     --wash: #1f2228;
     --dot: #2c3038;
+    --sky: #7cc4f2;
+    --sky-soft: #4a83ad;
 
     --gold: #e0b04f;
     --gold-soft: #2b2416;
@@ -92,6 +97,9 @@ body {
   /* Lets the dot grid below sit behind the content */
   position: relative;
   isolation: isolate;
+  /* Decorations (like the signature flourish) may reach the edge;
+     never let them cause sideways scrolling */
+  overflow-x: clip;
 }
 
 /* A faint dot grid behind the page, like the points on a Gomoku board.
@@ -188,32 +196,210 @@ a {
   font-size: var(--text-lg);
 }
 
+/* Personal signature under the tagline: handwritten, a little tilted */
+/* Signature line under the tagline: the handwritten text, then a flourish */
+.signature-line {
+  position: relative; /* the flourish and the quill are placed inside it */
+  margin-top: 3.25rem;
+}
+
+.signature {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sky);
+  rotate: -1.5deg;
+  transform-origin: left center;
+  /* Each letter is its own <span> (for the writing animation), so a
+     text-shadow glow would be drawn per letter and cover its neighbours.
+     Draw the glow once for the whole line instead. */
+  text-shadow: none;
+  filter: drop-shadow(0 0 3px var(--paper)) drop-shadow(0 0 6px var(--paper));
+}
+
+/* Hand-drawn flourish. Without JavaScript (or on narrow screens) it sits on
+   its own line under the text. js/signature.js moves it to the right of the
+   last letter when there is room, so it grows out of the end of the text. */
+.flourish {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin-top: 0.25rem;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.flourish path {
+  fill: none;
+  stroke: var(--sky-soft);
+  stroke-width: 3; /* viewBox units: about 1.7px when the flourish is 330px wide */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The quill: hidden except while it writes */
+.quill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.quill-vane {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.quill-barbs,
+.quill-shaft {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.quill-grip {
+  fill: var(--ink);
+}
+
+.quill-nib {
+  fill: var(--pencil);
+  stroke: var(--ink);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.quill-slit {
+  stroke: var(--ink);
+  stroke-width: 0.55;
+  stroke-linecap: round;
+}
+
+.quill-hole {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 0.5;
+}
+
+/* Until signature.js has set up the writing animation, keep the text and the
+   flourish hidden so they don't flash. If the script never runs, show them
+   after 4 seconds anyway. */
+.js .signature-line:not(.is-ready) .signature-text,
+.js .signature-line:not(.is-ready) .flourish {
+  animation: show-late 0s 4s both;
+}
+
+@keyframes show-late {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* Contact: label on the left, link on the right.
    On phones the label sits above the link instead. */
-.contact-list {
-  display: grid;
-  gap: 0.25rem var(--space-3);
+/* Contact: a row of icon buttons (same look as the icons in the nav, larger) */
+.contact-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cancel the spacing that normal list items get, so the icons line up */
+.contact-icons li {
   margin: 0;
 }
 
-.contact-list dt {
-  color: var(--pencil);
-  font-size: var(--text-sm);
+.contact-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: var(--brand, var(--ink)); /* each icon sets its own --brand below */
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
 }
 
-.contact-list dd {
-  margin: 0 0 var(--space-2);
-  font-weight: 700;
+.contact-icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
-@media (min-width: 40rem) {
-  .contact-list {
-    grid-template-columns: 7rem 1fr;
-    align-items: baseline;
+/* On hover the box fills with the brand colour and the logo turns white */
+.contact-icon:hover {
+  color: #fff;
+  background: var(--brand, var(--ink));
+  border-color: var(--brand, var(--ink));
+  transform: translateY(-2px);
+}
+
+/* Each service's own colour */
+.contact-icon.is-email { --brand: #ea4335; }    /* Gmail red */
+.contact-icon.is-linkedin { --brand: #0a66c2; } /* LinkedIn blue */
+.contact-icon.is-github { --brand: #181717; }   /* GitHub black */
+.contact-icon.is-discord { --brand: #5865f2; }  /* Discord blurple */
+
+/* Dark mode: GitHub's black would disappear on the dark page, so it uses
+   the page's light ink instead (and dark text on hover); LinkedIn's blue
+   is a little lighter so it stands out. */
+@media (prefers-color-scheme: dark) {
+  .contact-icon.is-github { --brand: var(--ink); }
+  .contact-icon.is-github:hover { color: var(--paper); }
+  .contact-icon.is-linkedin { --brand: #3d8bd9; }
+}
+
+/* About: intro text with my photo on the right */
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) 11rem;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.about-text {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.about-photo {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.3rem; /* line up with the top of the first line of text */
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* Phones: the photo goes above the text, smaller, on the left */
+@media (max-width: 40rem) {
+  .about-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
   }
 
-  .contact-list dd {
-    margin-bottom: 0;
+  .about-photo {
+    grid-column: 1;
+    width: 7.5rem;
+    margin-top: 0;
+  }
+
+  .about-text {
+    grid-row: 2;
   }
 }
 
@@ -508,6 +694,25 @@ li + li {
   --c-soft: var(--wash);
 }
 
+/* A photo inside a project */
+.project-photo {
+  margin: var(--space-2) 0;
+}
+
+.project-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.project-photo figcaption {
+  margin-top: 0.4rem;
+  color: var(--pencil);
+  font-size: var(--text-sm);
+}
+
 .project--gold { --c: var(--gold); --c-soft: var(--gold-soft); }
 .project--green { --c: var(--green); --c-soft: var(--green-soft); }
 .project--red { --c: var(--red); --c-soft: var(--red-soft); }
@@ -632,6 +837,83 @@ li + li {
   transform: rotate(0deg);
 }
 
+/* ---------- Earlier projects (folded group) ---------- */
+/* Without JavaScript everything is shown and the two buttons are hidden. */
+.earlier-toggle {
+  display: none;
+}
+
+/* A quiet line of small grey text under the list: no box, no lines */
+.js .earlier-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding: 0.15rem var(--space-1);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--pencil);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.js .earlier-toggle:hover,
+.js .earlier-toggle:focus-visible {
+  color: var(--ink);
+}
+
+/* Small arrow: points down on "Show", up on "Hide" */
+.earlier-arrow {
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: -0.2rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 200ms ease;
+}
+
+.earlier-hide .earlier-arrow {
+  margin-top: 0.2rem;
+  transform: rotate(-135deg);
+}
+
+.js .earlier-show:hover .earlier-arrow {
+  transform: translateY(2px) rotate(45deg);
+}
+
+.js .earlier-hide:hover .earlier-arrow {
+  transform: translateY(-2px) rotate(-135deg);
+}
+
+/* While open, the "Show" row is replaced by the list itself */
+.js .earlier.open .earlier-show {
+  display: none;
+}
+
+/* Same height animation as a project panel: grid row from 0fr to 1fr */
+.earlier-list {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.js .earlier-list {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 400ms ease;
+}
+
+.js .earlier.open .earlier-list {
+  grid-template-rows: 1fr;
+}
+
+.earlier-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
 /* The panel animates its height with a grid row going from 0fr to 1fr.
    This only applies when JavaScript is on (the "js" class on <html>). */
 .project-panel {
@@ -722,6 +1004,13 @@ li + li {
 .button-link:hover {
   color: var(--paper);
   background: var(--ink);
+}
+
+/* Several link buttons in a row, wrapping on narrow screens */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .project .button-link {
@@ -889,9 +1178,9 @@ li + li {
   background: #d43c2f;
 }
 
-/* Winning five */
+/* Winning five: a thin red ring around each stone */
 .cell.win::after {
-  box-shadow: 0 0 0 3px #d43c2f;
+  box-shadow: 0 0 0 1.5px #d43c2f;
 }
 
 @keyframes place {
@@ -912,7 +1201,6 @@ li + li {
 
 .board-status {
   font-weight: 700;
-  margin-bottom: var(--space-1);
 }
 
 .board-note {
@@ -920,19 +1208,84 @@ li + li {
   font-size: var(--text-sm);
 }
 
-.button {
-  font: inherit;
+/* "Demo!" label centered above the board, in a handwritten font and the project color */
+.demo-label {
+  /* same width as the board, text centered, so it sits over the board's middle */
+  max-width: calc(var(--cell) * 16);
+  text-align: center;
+  margin: 0 0 0.25rem;
+  font-family: var(--font-hand);
+  font-size: 2.5rem;
   font-weight: 700;
-  padding: 0.4rem 1rem;
-  color: var(--paper);
-  background: var(--ink);
-  border: 0;
-  border-radius: 4px;
-  cursor: pointer;
+  line-height: 1.1;
+  color: var(--c, var(--ink));
 }
 
-.button:hover {
-  background: var(--link);
+/* Row below the board: status text on the left, New Game on the right.
+   Same width as the board (15 cells + half a cell of padding each side). */
+.demo-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  max-width: calc(var(--cell) * 16);
+  margin-top: var(--space-1);
+}
+
+.demo-actions .board-status {
+  margin: 0;
+}
+
+
+/* New Game button: an outlined label tucked under a round arrow icon */
+.new-game {
+  flex: none; /* the button never shrinks; long status text wraps instead */
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.new-game-label {
+  /* extra right padding: the circle overlaps this part */
+  padding: 0.15rem 1.4rem 0.15rem 0.7rem;
+  margin-right: -1rem;
+  border: 2px solid currentColor;
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+  background: var(--paper);
+}
+
+.new-game-icon {
+  position: relative; /* drawn on top of the label */
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.new-game-icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  transition: transform 400ms ease;
+}
+
+/* On hover the color changes and the arrow turns once, counterclockwise */
+.new-game:hover {
+  color: var(--link);
+}
+
+.new-game:hover .new-game-icon svg {
+  transform: rotate(-360deg);
 }
 
 /* ==========================================================
