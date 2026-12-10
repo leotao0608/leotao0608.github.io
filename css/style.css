@@ -156,14 +156,33 @@ a {
   font-size: var(--text-lg);
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  list-style: none;
-  margin: var(--space-3) 0 0;
-  padding: 0;
+/* Contact: label on the left, link on the right.
+   On phones the label sits above the link instead. */
+.contact-list {
+  display: grid;
+  gap: 0.25rem var(--space-3);
+  margin: 0;
+}
+
+.contact-list dt {
+  color: var(--pencil);
+  font-size: var(--text-sm);
+}
+
+.contact-list dd {
+  margin: 0 0 var(--space-2);
   font-weight: 700;
+}
+
+@media (min-width: 40rem) {
+  .contact-list {
+    grid-template-columns: 7rem 1fr;
+    align-items: baseline;
+  }
+
+  .contact-list dd {
+    margin-bottom: 0;
+  }
 }
 
 /* ==========================================================
@@ -411,15 +430,39 @@ li + li {
   margin-bottom: var(--space-1);
 }
 
+/* Education timeline: dates on the left, school on the right.
+   On phones the date sits above the school instead. */
+.timeline-row {
+  display: grid;
+  gap: 0 var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.timeline-row p {
+  margin-bottom: 0.25rem;
+}
+
+.timeline-date {
+  color: var(--pencil);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 40rem) {
+  .timeline-row {
+    grid-template-columns: 13rem 1fr;
+  }
+
+  /* Line the small date text up with the first line of the school name */
+  .timeline-date {
+    padding-top: 0.15rem;
+  }
+}
+
 /* ==========================================================
    Projects: expandable list
    Structure: .project > h3 > button.project-toggle
                        > .project-panel > .project-clip > .project-body
    ========================================================== */
-.hint {
-  color: var(--pencil);
-}
-
 .project-list {
   border-top: 1px solid var(--line);
 }
@@ -669,27 +712,6 @@ li + li {
   .project-body--with-demo {
     grid-template-columns: 1fr auto;
   }
-}
-
-.plain-list {
-  list-style: none;
-  padding-left: 0;
-}
-
-.awards li {
-  position: relative;
-  padding-left: 1.5rem;
-}
-
-.awards li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.45em;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  background: var(--gold);
 }
 
 /* Skills: level on the left, items on the right */

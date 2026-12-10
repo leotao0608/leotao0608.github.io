@@ -59,7 +59,7 @@
     <header class="hero">
       <h1>Xichen Tao</h1>
       <p class="tagline">First-year Computer Science student at the University of Toronto.</p>
-      <p>I like building things, especially game AI and web projects. My biggest project so far is a Gomoku AI that uses search algorithms and a neural network.</p>
+      <p>I'm super passionate about coding, especially the feeling when you can solve real world problems through lines of code. My biggest project so far is a Gomoku AI that uses search algorithms and a neural network.</p>
     </header>
 
     <!-- ======================================================
@@ -67,23 +67,31 @@
          ====================================================== -->
     <section id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
-      <p>I'm a first-year Computer Science student at the University of Toronto. I like building things, especially game AI and web projects, and I'm working toward a career in AI-related software. In high school I led my school's Coding Club and coached members for the Canadian Computing Competition.</p>
-      <p>I'm interested in machine learning (CNNs, image recognition, and game agents like AlphaGo and KataGo), backend development and software engineering.</p>
-      <p>I'm looking for software, backend or AI-related internships, including summer 2027.</p>
+      <p>I'm currently a first-year Computer Science student at the University of Toronto. I like building things, especially game AI, and I'm working toward a career in AI-related software.</p>
+      <p>I'm really interested in machine learning (CNNs, image recognition, and game agents like AlphaGo and KataGo), and trying to combine them with backend development and software engineering.</p>
 
       <h3>Education</h3>
-      <div class="entry">
-        <p class="entry-title"><strong>University of Toronto</strong>, Honours Bachelor of Science, Computer Science</p>
-        <p class="entry-meta">Sep 2026 to 2030 (expected)</p>
-        <p>Planning to enter the Computer Science Specialist program in second year.</p>
-        <p>Courses: CSC110, MAT148, MAT223 (fall 2026); CSC111, CSC240, MAT149, STA130 (winter 2027).</p>
+      <!-- Each row: dates on the left, school and details on the right -->
+      <div class="timeline">
+        <div class="timeline-row">
+          <p class="timeline-date">Sep 2026 &ndash; 2030 (expected)</p>
+          <div>
+            <p class="entry-title"><strong>University of Toronto</strong>, Honours Bachelor of Science, Computer Science</p>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <p class="timeline-date">2023 &ndash; 2026</p>
+          <div>
+            <p class="entry-title"><strong>Campbell Collegiate</strong>, High School</p>
+          </div>
+        </div>
       </div>
 
       <h3>What I'm learning now</h3>
       <ul>
         <li>First-year CS and math at UofT: proofs, linear algebra, calculus and Python.</li>
-        <li>Backend development: REST APIs, PostgreSQL, testing and deployment.</li>
-        <li>Machine learning: working through UofT CSC311 and CSC413 lecture material on my own.</li>
+        <li>Backend development: FastAPI (Python), PostgreSQL, testing and deployment.</li>
+        <li>Machine learning: learning the basics of machine learning and neural networks in my spare time.</li>
       </ul>
     </section>
 
@@ -96,7 +104,6 @@
          ====================================================== -->
     <section id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
-      <p class="hint">Click a project to see the details.</p>
 
       <div class="project-list">
         <article id="gomoku" class="project project--gold">
@@ -231,21 +238,10 @@
         <ul>
           <li>Ran weekly meetings with more than 20 active members.</li>
           <li>Taught C++ and coached members for the Canadian Computing Competition.</li>
+          <li>Made the Honour Roll (top 2.5%) in the CCC Senior 2026 contest myself.</li>
           <li>Built the club's teaching website, CCC Practice Zone.</li>
         </ul>
       </div>
-    </section>
-
-    <!-- ======================================================
-         Awards
-         ====================================================== -->
-    <section id="awards" aria-labelledby="awards-title">
-      <h2 id="awards-title">Awards</h2>
-      <ul class="plain-list awards">
-        <li><strong>Canadian Computing Competition, Senior 2026</strong>: Honour Roll (top 2.5%)</li>
-        <li><strong>Canadian Computing Competition, Senior 2025</strong>: Distinction</li>
-        <li><strong>Euclid Mathematics Contest 2026</strong>: Distinction</li>
-      </ul>
     </section>
 
     <!-- ======================================================
@@ -269,14 +265,28 @@
 
     <!-- ======================================================
          Contact
+         Resume: put your PDF in the assets folder as resume.pdf.
+         A row you don't want can be deleted (its <dt> and <dd> together).
          ====================================================== -->
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
-      <p>I'm looking for internships. Feel free to reach out.</p>
-      <ul class="links">
-        <li><a href="https://github.com/leotao0608" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-        <!-- TODO: add email, LinkedIn and resume (PDF) links -->
-      </ul>
+      <dl class="contact-list">
+        <dt>Email</dt>
+        <dd><a href="mailto:leotao0608@gmail.com">leotao0608@gmail.com</a></dd>
+
+        <dt>LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/in/xichen-tao/" target="_blank" rel="noopener noreferrer">linkedin.com/in/xichen-tao<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
+
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/leotao0608" target="_blank" rel="noopener noreferrer">github.com/leotao0608<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
+
+        <dt>Discord</dt>
+        <dd><a href="https://discord.com/users/1241170188842307718" target="_blank" rel="noopener noreferrer">Discord profile<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
+
+        <dt>Resume</dt>
+        <!-- TODO: add assets/resume.pdf, then this link works -->
+        <dd><a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">Download PDF<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
+      </dl>
     </section>
   </main>
 
